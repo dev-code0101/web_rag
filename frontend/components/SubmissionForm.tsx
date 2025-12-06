@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Link, HelpCircle, Send, Loader } from 'react-feather';
 
 interface SubmissionFormProps {
   onSubmit: (url: string, question: string) => void;
@@ -25,8 +26,9 @@ export function SubmissionForm({ onSubmit, isSubmitting }: SubmissionFormProps) 
       <div>
         <label
           htmlFor="url"
-          className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+          className="flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
         >
+          <Link size={16} className="text-gray-500 dark:text-gray-400" />
           Website URL
         </label>
         <input
@@ -44,8 +46,9 @@ export function SubmissionForm({ onSubmit, isSubmitting }: SubmissionFormProps) 
       <div>
         <label
           htmlFor="question"
-          className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+          className="flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
         >
+          <HelpCircle size={16} className="text-gray-500 dark:text-gray-400" />
           Question
         </label>
         <textarea
@@ -63,9 +66,19 @@ export function SubmissionForm({ onSubmit, isSubmitting }: SubmissionFormProps) 
       <button
         type="submit"
         disabled={isSubmitting || !url.trim() || !question.trim()}
-        className="w-full px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
       >
-        {isSubmitting ? 'Submitting...' : 'Submit Question'}
+        {isSubmitting ? (
+          <>
+            <Loader size={18} className="animate-spin" />
+            Submitting...
+          </>
+        ) : (
+          <>
+            <Send size={18} />
+            Submit Question
+          </>
+        )}
       </button>
     </form>
   );
